@@ -36,9 +36,9 @@ abstract class IntelipostResponseBase {
             
         } else {
 
+            // Corpo que não é JSON (ex.: página de erro em HTML) cai na IntelipostResponseException
+            // do HandleResponseStatus, com o corpo recebido
             $content = json_decode($res);
-            if ($content == null)
-                $content = json_decode($this->_curl->GetResult());
 
             $this->HandleResponseStatus($content);            
             $c = $content->content;
