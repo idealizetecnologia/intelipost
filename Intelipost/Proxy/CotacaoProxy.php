@@ -25,6 +25,21 @@ final class CotacaoProxy extends ProxyBase implements ICotacao {
     }
 
     /**
+     * Lista os metodos de envio da conta (GET /delivery_method).
+     * Substitui o ConsultarMetodosDeEnvio(), que usa a rota /info, removida pela Intelipost.
+     *
+     * @return \Intelipost\Response\IntelipostMetodosDeEnvioResponse
+     */
+    public function ListarMetodosDeEnvio() {
+        $this->InitializeDefaultCurl();
+
+        $this->_curl->SetCustomRequest("GET");
+        $this->_curl->CreateCurl($this->_baseURL . "/delivery_method");
+
+        return new Response\IntelipostMetodosDeEnvioResponse($this->_curl->GetResult());
+    }
+
+    /**
      * @param int $idCotacaoIntelipost
      * @return \Intelipost\Response\IntelipostCotacaoSemVolumeResponse
      */
