@@ -11,6 +11,16 @@ interface ICotacao {
      * @return \Intelipost\Response\IntelipostMetodosDeEnvioResponse
      */    
     public function ConsultarMetodosDeEnvio();
+
+    /**
+     * Lista os metodos de envio da conta (GET /delivery_method).
+     * Substitui o ConsultarMetodosDeEnvio(), que usa a rota /info, removida pela Intelipost.
+     * Cada item de delivery_methods traz delivery_method_id, name, logistic_provider_id,
+     * logistic_provider_name e is_enabled.
+     *
+     * @return \Intelipost\Response\IntelipostMetodosDeEnvioResponse
+     */
+    public function ListarMetodosDeEnvio();
     
     /**
      * @param \Intelipost\IntelipostModel\quote_by_product $req
