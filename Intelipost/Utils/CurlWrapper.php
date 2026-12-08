@@ -4,7 +4,11 @@ namespace Intelipost\Utils;
 
 final class CurlWrapper {
 
-    protected $_useragent = 'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1';
+    /**
+     * O Cloudflare da Intelipost recusa (403 em HTML) o User-Agent de navegador antigo
+     * que este SDK enviava (MSIE 6.0) desde 08/12/2026.
+     */
+    protected $_useragent = 'IntelipostPhpSdk/1.1.1';
     protected $_url;
     protected $_followlocation = true;
     protected $_timeout = 30;
